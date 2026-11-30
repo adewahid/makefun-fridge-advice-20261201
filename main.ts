@@ -9,6 +9,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const line =
   "Hide the chocolate behind the kale — in this house, that's basically a vault.";
 
+// The gate only accepts 1–280 characters: refuse to write an entry the
+// judge would never see rather than silently submitting an invalid one.
+if (line.length < 1 || line.length > 280) {
+  throw new Error(`entry line is ${line.length} chars, outside the 1–280 gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
 console.log(`Wrote ${line.length} chars to /output/entry.txt`);
